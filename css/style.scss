@@ -1,0 +1,438 @@
+$light-primary: #f8f9fa;
+$light-secondary: #ffffff;
+$light-accent: #2c3e50;
+$light-display-bg: #ffffff;
+$light-display-text: #2c3e50;
+$light-shadow: rgba(0, 0, 0, 0.1);
+
+$dark-primary: #1a1d28;
+$dark-secondary: #252a3a;
+$dark-accent: #e9ecef;
+$dark-display-bg: #1e2230;
+$dark-display-text: #e9ecef;
+$dark-shadow: rgba(0, 0, 0, 0.3);
+
+$light-btn-number: #495057;
+$light-btn-operator: #6c757d;
+$light-btn-equal: #007bff;
+$light-btn-clear: #dc3545;
+$light-btn-hover: #e9ecef;
+
+$dark-btn-number: #adb5bd;
+$dark-btn-operator: #6c757d;
+$dark-btn-equal: #0d6efd;
+$dark-btn-clear: #dc3545;
+$dark-btn-hover: #343a40;
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calculator {
+  position: relative;
+  height: auto;
+  width: auto;
+  padding: 30px 25px;
+  border-radius: 24px;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    0 8px 16px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: linear-gradient(145deg, $light-primary, $light-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  
+  #display {
+    color: $light-display-text;
+    margin: 0 10px;
+    height: 120px;
+    min-height: 120px;
+    width: 100%;
+    max-width: 280px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    font-size: 36px;
+    font-weight: 300;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: $light-display-bg;
+    border-radius: 16px;
+    box-shadow: 
+      inset 0 2px 8px $light-shadow,
+      0 2px 4px rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    overflow: hidden;
+    word-break: break-all;
+    word-wrap: break-word;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+    
+    &.large-number {
+      font-size: 32px;
+      font-weight: 400;
+    }
+    
+    &.very-large-number {
+      font-size: 26px;
+      line-height: 1.1;
+      font-weight: 400;
+    }
+    
+    &.extremely-large-number {
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 500;
+    }
+    
+    &.error-message {
+      color: #dc3545;
+      font-size: 28px;
+      font-weight: 500;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  #equal {
+    height: 130px;
+    border-radius: 18px;
+    font-weight: 600;
+    background: linear-gradient(145deg, $light-btn-equal, darken($light-btn-equal, 10%));
+    color: white;
+    box-shadow: 
+      0 6px 12px rgba($light-btn-equal, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 
+        0 8px 16px rgba($light-btn-equal, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  #clear {
+    background: linear-gradient(145deg, $light-btn-clear, darken($light-btn-clear, 10%));
+    color: white;
+    font-weight: 600;
+    box-shadow: 
+      0 6px 12px rgba($light-btn-clear, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 
+        0 8px 16px rgba($light-btn-clear, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  .btn-number {
+    background: linear-gradient(145deg, lighten($light-btn-number, 65%), lighten($light-btn-number, 60%));
+    color: $light-btn-number;
+    font-weight: 500;
+    box-shadow: 
+      0 4px 8px rgba($light-btn-number, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba($light-btn-number, 0.1);
+    
+    &:hover {
+      background: linear-gradient(145deg, lighten($light-btn-number, 70%), lighten($light-btn-number, 65%));
+      transform: translateY(-2px);
+      box-shadow: 
+        0 6px 12px rgba($light-btn-number, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+  }
+
+  .btn-operator {
+    background: linear-gradient(145deg, lighten($light-btn-operator, 50%), lighten($light-btn-operator, 45%));
+    color: $light-btn-operator;
+    font-weight: 600;
+    box-shadow: 
+      0 4px 8px rgba($light-btn-operator, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba($light-btn-operator, 0.1);
+    
+    &:hover {
+      background: linear-gradient(145deg, lighten($light-btn-operator, 55%), lighten($light-btn-operator, 50%));
+      transform: translateY(-2px);
+      box-shadow: 
+        0 6px 12px rgba($light-btn-operator, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+  }
+
+  .btn-equal {
+    background: linear-gradient(145deg, $light-btn-equal, darken($light-btn-equal, 10%));
+    color: white;
+    font-weight: 600;
+    box-shadow: 
+      0 6px 12px rgba($light-btn-equal, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 
+        0 8px 16px rgba($light-btn-equal, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  &.dark {
+    background: linear-gradient(145deg, $dark-primary, $dark-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+      0 20px 40px rgba(0, 0, 0, 0.4),
+      0 8px 16px rgba(0, 0, 0, 0.3);
+
+    #display {
+      color: $dark-display-text;
+      background: $dark-display-bg;
+      box-shadow: 
+        inset 0 2px 8px $dark-shadow,
+        0 2px 4px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      
+      &.error-message {
+        color: #ff6b6b;
+      }
+    }
+
+    #clear {
+      background: linear-gradient(145deg, $dark-btn-clear, darken($dark-btn-clear, 15%));
+      color: white;
+      box-shadow: 
+        0 6px 12px rgba($dark-btn-clear, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      
+      &:hover {
+        box-shadow: 
+          0 8px 16px rgba($dark-btn-clear, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+    }
+
+    .btn-number {
+      background: linear-gradient(145deg, lighten($dark-primary, 5%), $dark-primary);
+      color: $dark-btn-number;
+      box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      
+      &:hover {
+        background: linear-gradient(145deg, lighten($dark-primary, 8%), lighten($dark-primary, 3%));
+        box-shadow: 
+          0 6px 12px rgba(0, 0, 0, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    .btn-operator {
+      background: linear-gradient(145deg, lighten($dark-btn-operator, 10%), $dark-btn-operator);
+      color: $dark-accent;
+      font-weight: 600;
+      box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      
+      &:hover {
+        background: linear-gradient(145deg, lighten($dark-btn-operator, 15%), lighten($dark-btn-operator, 5%));
+        box-shadow: 
+          0 6px 12px rgba(0, 0, 0, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      }
+    }
+
+    .btn-equal {
+      background: linear-gradient(145deg, $dark-btn-equal, darken($dark-btn-equal, 15%));
+      color: white;
+      box-shadow: 
+        0 6px 12px rgba($dark-btn-equal, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      
+      &:hover {
+        box-shadow: 
+          0 8px 16px rgba($dark-btn-equal, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+    }
+  }
+}
+
+.theme-toggler {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+  z-index: 1;
+  background: transparent !important;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: rgba($light-btn-number, 0.1) !important;
+    transform: rotate(15deg);
+  }
+  
+  .toggler-icon {
+    position: absolute;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    img {
+      width: 28px;
+      height: 28px;
+      filter: brightness(0.8);
+    }
+    
+    &.sun {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    
+    &.moon {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      filter: invert(0.8);
+    }
+  }
+}
+
+.theme-toggler.active {
+  background: rgba($light-btn-number, 0.1) !important;
+  
+  .toggler-icon {
+    &.sun {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+    }
+    
+    &.moon {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+}
+
+button {
+  height: 70px;
+  width: 70px;
+  border: 0;
+  border-radius: 16px;
+  margin: 6px;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
+  
+  &:hover {
+    transform: translateY(-2px);
+  }
+  
+  &:active {
+    transform: translateY(0px);
+    transition: all 0.1s ease;
+  }
+}
+
+@media (max-width: 480px) {
+  .calculator {
+    padding: 25px 20px;
+    
+    #display {
+      height: 100px;
+      min-height: 100px;
+      max-width: 240px;
+      font-size: 32px;
+      margin-bottom: 25px;
+      padding: 15px;
+      
+      &.large-number {
+        font-size: 28px;
+      }
+      
+      &.very-large-number {
+        font-size: 22px;
+      }
+      
+      &.extremely-large-number {
+        font-size: 18px;
+      }
+      
+      &.error-message {
+        font-size: 24px;
+      }
+    }
+    
+    button {
+      height: 60px;
+      width: 60px;
+      font-size: 20px;
+      border-radius: 14px;
+    }
+    
+    #equal {
+      height: 132px;
+    }
+    
+    .theme-toggler {
+      top: 15px;
+      right: 15px;
+      width: 45px;
+      height: 45px;
+      
+      .toggler-icon img {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .calculator {
+    padding: 20px 15px;
+    
+    button {
+      height: 55px;
+      width: 55px;
+      font-size: 18px;
+      margin: 4px;
+    }
+    
+    #equal {
+      height: 118px;
+    }
+  }
+}
